@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMIT IndexCheck Pro - Bulk Google Index Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo">AIC</div>
+      <div>
+        <h1>AMIT IndexCheck <span>Pro</span></h1>
+        <p>Bulk Google Index Checker</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="heading">
+        <div>
+          <h2>Check your URLs</h2>
+          <p>Paste one URL per line (max 500)</p>
+        </div>
+        <span id="urlCount">0 URLs</span>
+      </div>
+
+      <textarea id="urls"
+        placeholder="https://example.com/page-1&#10;https://example.com/page-2"></textarea>
+
+      <div class="input-footer">
+        <span>Duplicates are removed automatically. Invalid URLs are ignored.</span>
+        <button id="clearInput" type="button">Clear</button>
+      </div>
+
+      <button id="startBtn" class="primary" type="button">
+        Start Checking
+      </button>
+
+      <div class="controls">
+        <button id="pauseBtn" disabled type="button">Pause</button>
+        <button id="resumeBtn" disabled type="button">Resume</button>
+        <button id="stopBtn" disabled type="button">Stop</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <small>Total</small>
+        <strong id="total">0</strong>
+      </div>
+      <div class="stat">
+        <small>Indexed</small>
+        <strong id="indexed" class="green">0</strong>
+      </div>
+      <div class="stat">
+        <small>Not Indexed</small>
+        <strong id="notIndexed" class="red">0</strong>
+      </div>
+      <div class="stat">
+        <small>Errors</small>
+        <strong id="errors" class="yellow">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="heading">
+        <div>
+          <h2>Checking progress</h2>
+          <p id="progressText">Ready when you are</p>
+        </div>
+        <strong id="progressPercent">0%</strong>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="progress-footer">
+        <span id="completedText">0 of 0 completed</span>
+        <span id="queueText">Queue: 0</span>
+      </div>
+    </section>
+
+    <section class="panel current-check">
+      <div class="heading">
+        <div>
+          <h2>Current URL</h2>
+          <p>Open in Google to check indexing status</p>
+        </div>
+      </div>
+
+      <div id="currentUrlContainer" style="display: none;">
+        <div class="current-url-box">
+          <div class="current-url-label">Checking:</div>
+          <a id="currentUrlLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <div class="current-url-actions">
+          <button id="markIndexed" class="status-btn green" disabled type="button">Indexed ✓</button>
+          <button id="markNotIndexed" class="status-btn red" disabled type="button">Not Indexed ✗</button>
+          <button id="markError" class="status-btn yellow" disabled type="button">Error ⚠</button>
+          <button id="skipUrl" type="button">Skip</button>
+        </div>
+      </div>
+
+      <div id="noCurrentUrl" style="text-align: center; color: #8491aa; padding: 20px;">
+        No URL being checked. Click "Start Checking" to begin.
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="heading">
+        <div>
+          <h2>Results</h2>
+          <p>Your latest URL checks</p>
+        </div>
+        <button id="exportBtn" disabled type="button">Export CSV</button>
+      </div>
+
+      <div id="emptyState">
+        No results yet. Start checking your URLs.
+      </div>
+
+      <div id="resultsList"></div>
+
+      <button id="clearResults" type="button">Clear history</button>
+    </section>
+
+    <footer>
+      AMIT IndexCheck Pro — Bulk Google Index Checker
+    </footer>
+
+    <div id="toast"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
